@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Skogen som levebröd i Åryd</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: #f4f1ec;
+      color: #222;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .play-btn {
+      display: inline-block;
+      padding: 12px 22px;
+      margin: 30px 0;
+      background: #222;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      border: none;
+    }
+
+    .play-btn:hover {
+      background: #444;
+    }
+
+    .story p {
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 14px;
+      color: #666;
+      border-top: 1px solid #ddd;
+      padding-top: 20px;
+    }
+
+    footer a {
+      color: #000;
+      text-decoration: underline;
+    }
+
+    /* HIDE PLAYER */
+    #sc-player {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+```
+<h1>Skogen som levebröd i Åryd</h1>
+
+<!-- PLAY BUTTON -->
+<button class="play-btn" onclick="playAudio()">
+  🎧 Lyssna på berättelsen
+</button>
+
+<!-- HIDDEN SOUND CLOUD PLAYER -->
+<iframe id="sc-player"
+  width="100%" height="166"
+  scrolling="no" frameborder="no"
+  src="https://w.soundcloud.com/player/?url=https://soundcloud.com/muhammad-usman-450686858/skogen">
+</iframe>
+
+<!-- STORY -->
+<div class="story">
+
+  <p>Skogen har under mycket lång tid varit en av de viktigaste grunderna för livet i Åryd och i Hemmesjö socken. För många människor var den inte bara en del av landskapet, utan själva förutsättningen för att kunna leva och försörja sig.</p>
+
+  <p>Under slutet av 1800-talet och långt in på 1900-talet var stora delar av befolkningen direkt eller indirekt beroende av skogsarbete. Arbetet följde naturens rytm och förändrades med årstiderna.</p>
+
+  <p>Under vintern, när marken var frusen och snön låg djup, började den mest intensiva perioden. Träden fälldes med yxa och såg, ofta under hårda förhållanden i kyla och mörker. Det var ett arbete som krävde både fysisk styrka och stor uthållighet.</p>
+
+  <p>När träden hade fällts skulle stockarna transporteras ut ur skogen. Detta gjordes vanligtvis med hästar, som drog timret längs smala vägar genom skogen. Vägarna var ofta enkla och tillfälliga, anpassade efter terrängen.</p>
+
+  <p>Hästarna spelade en avgörande roll och var en viktig del av arbetslaget. Arbetet kunde ta lång tid och krävde noggrann planering och samarbete.</p>
+
+  <p>När våren kom och snön började smälta förändrades arbetet. Då inleddes timmerflottningen. Stockarna lades i vattnet och transporterades vidare genom sjöar och vattendrag, bland annat genom Årydsjön.</p>
+
+  <p>Flottningen var ett avancerat och ibland farligt arbete. I smala passager kunde stockarna fastna och bilda stora ansamlingar, så kallade brötar. Då var arbetarna tvungna att gå ut i vattnet och manuellt lösa upp blockeringarna.</p>
+
+  <p>Detta krävde både mod och erfarenhet. Vattnet var ofta kallt, och det fanns alltid en risk att halka eller skada sig. Trots detta var flottningen en naturlig del av livet.</p>
+
+  <p>Skogen var inte bara en arbetsplats, utan också en del av människors identitet. Många hade en djup kunskap om naturen som fördes vidare mellan generationer.</p>
+
+  <p>Barn och unga deltog tidigt i arbetet och lärde sig genom att vara med. Arbete och vardag var tätt sammanflätade.</p>
+
+  <p>Under 1900-talets mitt började skogsbruket förändras. Maskiner ersatte gradvis hästar och manuellt arbete. Arbetet blev snabbare, men relationen till naturen förändrades.</p>
+
+  <p>Trots detta har skogen fortsatt att vara en viktig del av Åryd. Den har format både landskapet och människors liv under lång tid.</p>
+
+  <p>Skogen är därför inte bara en plats, utan en del av Åryds historia – en historia om arbete, samarbete och en nära relation till naturen.</p>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Denna berättelse är baserad på material från Hemmesjö hembygdsförening.<br><br>
+
+  Vill du läsa mer om Åryd och ta del av fler historier,
+  finns böcker att köpa via deras webbplats:<br>
+
+  <a href="https://www.hembygd.se/hemmesjo" target="_blank">
+    Besök webbplats
+  </a>
+</footer>
+```
+
+  </div>
+
+  <!-- SOUNDCLOUD API -->
+
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+
+  <!-- SCRIPT -->
+
+  <script>
+    var iframe = document.getElementById('sc-player');
+    var widget = SC.Widget(iframe);
+
+    var isPlaying = false;
+    var isReady = false;
+
+    widget.bind(SC.Widget.Events.READY, function() {
+      isReady = true;
+    });
+
+    function playAudio() {
+      if (!isReady) return;
+
+      var btn = document.querySelector('.play-btn');
+
+      if (isPlaying) {
+        widget.pause();
+        isPlaying = false;
+        btn.innerText = "🎧 Lyssna på berättelsen";
+      } else {
+        widget.play();
+        isPlaying = true;
+        btn.innerText = "⏸ Pausa berättelsen";
+      }
+    }
+  </script>
+
+</body>
+</html>
